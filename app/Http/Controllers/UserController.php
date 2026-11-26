@@ -50,6 +50,14 @@ class UserController extends Controller
             ->with('success', 'User created successfully!');
     }
 
+    // Display an individual user's details
+    public function show(User $user): View
+    {
+        return view('users.show', [
+            'user' => $user,
+        ]);
+    }
+
     // Display the Edit User form
     public function edit(User $user): View
     {
@@ -126,5 +134,19 @@ class UserController extends Controller
         return redirect()
             ->route('users.index')
             ->with('success', 'User updated successfully!');
+    }
+
+    // Delete a user and their avatar
+    public function destroy(User $user): RedirectResponse
+    {
+        if ($user->avatar) {
+            Storage::disk('public')->delete($user->avatar);
+        }
+
+        $user->delete();
+
+        return redirect()
+            ->route('users.index')
+            ->with('success', 'User deleted successfully!');
     }
 }

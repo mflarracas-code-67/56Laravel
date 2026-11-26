@@ -10,7 +10,6 @@ use Illuminate\Http\RedirectResponse;
 
 class CustomerController extends Controller
 {
-    // Display the customer list
     public function index(): View
     {
         $customers = Customer::all();
@@ -20,13 +19,11 @@ class CustomerController extends Controller
         ]);
     }
 
-    // Display the Create Customer form
     public function create(): View
     {
         return view('customers.create');
     }
 
-    // Validate and save a new customer
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -42,7 +39,13 @@ class CustomerController extends Controller
             ->with('success', 'Customer created successfully!');
     }
 
-    // Display the Edit Customer form
+    public function show(Customer $customer): View
+    {
+        return view('customers.show', [
+            'customer' => $customer,
+        ]);
+    }
+
     public function edit(Customer $customer): View
     {
         return view('customers.edit', [
@@ -50,7 +53,6 @@ class CustomerController extends Controller
         ]);
     }
 
-    // Validate and update an existing customer
     public function update(Request $request, Customer $customer): RedirectResponse
     {
         $validated = $request->validate([
@@ -69,5 +71,14 @@ class CustomerController extends Controller
         return redirect()
             ->route('customers.index')
             ->with('success', 'Customer updated successfully!');
+    }
+
+    public function destroy(Customer $customer): RedirectResponse
+    {
+        $customer->delete();
+
+        return redirect()
+            ->route('customers.index')
+            ->with('success', 'Customer deleted successfully!');
     }
 }

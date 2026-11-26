@@ -13,9 +13,21 @@
     <nav>
         <a href="/">Home</a>
         <a href="/about">About</a>
+
+        @auth
+            <a href="{{ route('dashboard') }}">Dashboard</a>
+        @endauth
+
         <a href="/customers">Customers</a>
         <a href="/users">Users</a>
         <a href="/tasks">Tasks</a>
+
+        @auth
+            <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                @csrf
+                <button type="submit">Logout</button>
+            </form>
+        @endauth
     </nav>
 
     <hr>
@@ -23,7 +35,7 @@
     <h2>Customer List</h2>
 
     @if (session('success'))
-        <p style="color: green;">
+        <p style="color: white;">
             {{ session('success') }}
         </p>
     @endif
